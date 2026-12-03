@@ -1,0 +1,836 @@
+{
+ "tests": [
+  {
+   "test": "U1",
+   "metric": "total_ramp_exceedance_kw",
+   "left": [
+    "upstream",
+    "graded_mpc"
+   ],
+   "right": [
+    "lightgbm_spatial",
+    "graded_mpc"
+   ],
+   "description": "Upstream forecast lowers exceedance for G vs the Stage 4/5 forecast",
+   "episodes": 822,
+   "weeks": 51,
+   "U_kw": 1454.416723628065,
+   "margin": 0.0,
+   "mean_difference": -16.112801527892326,
+   "ci95_block_bootstrap": [
+    -25.21144355157938,
+    -7.3257638711463136
+   ],
+   "p_one_sided": 0.0020942177513497175,
+   "p_holm": 0.002464798362451058,
+   "supported": true
+  },
+  {
+   "test": "U2",
+   "metric": "total_ramp_exceedance_kw",
+   "left": [
+    "upstream",
+    "lowpass_fast"
+   ],
+   "right": [
+    "lightgbm_spatial",
+    "lowpass_fast"
+   ],
+   "description": "Upstream forecast lowers exceedance for the low-pass filter",
+   "episodes": 822,
+   "weeks": 51,
+   "U_kw": 1454.416723628065,
+   "margin": 0.0,
+   "mean_difference": -16.2032528038839,
+   "ci95_block_bootstrap": [
+    -23.922834913208913,
+    -9.405537456518358
+   ],
+   "p_one_sided": 0.0001330327484977137,
+   "p_holm": 0.0003990982454931411,
+   "supported": true
+  },
+  {
+   "test": "U3",
+   "metric": "total_ramp_exceedance_kw",
+   "left": [
+    "upstream",
+    "graded_mpc"
+   ],
+   "right": [
+    "upstream",
+    "uncontrolled"
+   ],
+   "description": "G with the upstream forecast reduces exceedance vs no battery",
+   "episodes": 822,
+   "weeks": 51,
+   "U_kw": 1454.416723628065,
+   "margin": 0.0,
+   "mean_difference": -78.35869608185664,
+   "ci95_block_bootstrap": [
+    -99.95345625653646,
+    -58.02310185413595
+   ],
+   "p_one_sided": 1.4415109441789572e-09,
+   "p_holm": 7.207554720894786e-09,
+   "supported": true
+  },
+  {
+   "test": "U4",
+   "metric": "total_throughput_kwh",
+   "left": [
+    "upstream",
+    "graded_mpc"
+   ],
+   "right": [
+    "upstream",
+    "stochastic_skill"
+   ],
+   "description": "G uses less throughput than the binary switch P (upstream forecast)",
+   "episodes": 822,
+   "weeks": 51,
+   "U_kw": 1454.416723628065,
+   "margin": 0.0,
+   "mean_difference": -114.41801139442754,
+   "ci95_block_bootstrap": [
+    -139.54190100055018,
+    -91.0406127466725
+   ],
+   "p_one_sided": 2.8127301852424254e-10,
+   "p_holm": 1.6876381111454551e-09,
+   "supported": true
+  },
+  {
+   "test": "U5",
+   "metric": "total_ramp_exceedance_kw",
+   "left": [
+    "upstream",
+    "graded_mpc"
+   ],
+   "right": [
+    "upstream",
+    "stochastic_skill"
+   ],
+   "description": "G exceedance non-inferior to P (margin 1% of U; upstream forecast)",
+   "episodes": 822,
+   "weeks": 51,
+   "U_kw": 1454.416723628065,
+   "margin": 14.54416723628065,
+   "mean_difference": -18.18007653236649,
+   "ci95_block_bootstrap": [
+    -27.136543985926448,
+    -9.251283068596988
+   ],
+   "p_one_sided": 2.786456692971039e-07,
+   "p_holm": 1.1145826771884155e-06,
+   "supported": true
+  },
+  {
+   "test": "U6",
+   "metric": "total_throughput_kwh",
+   "left": [
+    "upstream",
+    "graded_mpc"
+   ],
+   "right": [
+    "lightgbm_spatial",
+    "graded_mpc"
+   ],
+   "description": "Upstream forecast adds no material battery use for G (margin 10%)",
+   "episodes": 822,
+   "weeks": 51,
+   "U_kw": 1454.416723628065,
+   "margin": 19.611351970798395,
+   "mean_difference": 5.941347684639263,
+   "ci95_block_bootstrap": [
+    -3.9343532842491102,
+    15.988348812356369
+   ],
+   "p_one_sided": 0.001232399181225529,
+   "p_holm": 0.002464798362451058,
+   "supported": true
+  }
+ ],
+ "descriptive": [
+  {
+   "forecast": "persistence",
+   "controller": "uncontrolled",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "persistence",
+   "controller": "heuristic",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "persistence",
+   "controller": "adaptive",
+   "episodes": 822,
+   "exceedance_kw": 1459.1556011185348,
+   "throughput_kwh": 271.18653936209523,
+   "change_vs_uncontrolled_pct": 0.32582666394598886,
+   "change_ci95_pct": [
+    -0.0025339623337796856,
+    0.6413784854791391
+   ],
+   "reduction_per_mwh": -17.474604387138868,
+   "violations": 7.855231143552311,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 46
+  },
+  {
+   "forecast": "persistence",
+   "controller": "stochastic",
+   "episodes": 822,
+   "exceedance_kw": 1464.0436022533127,
+   "throughput_kwh": 129.25971070343618,
+   "change_vs_uncontrolled_pct": 0.661906485868313,
+   "change_ci95_pct": [
+    0.3206940252320794,
+    1.0211871724205595
+   ],
+   "reduction_per_mwh": -74.47702437873136,
+   "violations": 7.862530413625304,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 11
+  },
+  {
+   "forecast": "persistence",
+   "controller": "stochastic_skill",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 1.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "persistence",
+   "controller": "graded_mpc",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 1
+  },
+  {
+   "forecast": "persistence",
+   "controller": "lowpass_fast",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "persistence",
+   "controller": "graded_lowpass",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "lightgbm",
+   "controller": "uncontrolled",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "lightgbm",
+   "controller": "heuristic",
+   "episodes": 822,
+   "exceedance_kw": 1453.256008853986,
+   "throughput_kwh": 1.4093923425342856,
+   "change_vs_uncontrolled_pct": -0.07980620376694363,
+   "change_ci95_pct": [
+    -0.17877469572012433,
+    0.025884062774162813
+   ],
+   "reduction_per_mwh": 823.556889767111,
+   "violations": 7.75669099756691,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "lightgbm",
+   "controller": "adaptive",
+   "episodes": 822,
+   "exceedance_kw": 1437.49365062064,
+   "throughput_kwh": 550.0882571937162,
+   "change_vs_uncontrolled_pct": -1.1635642476119243,
+   "change_ci95_pct": [
+    -2.3057210586788948,
+    -0.05210670191504591
+   ],
+   "reduction_per_mwh": 30.76428697779919,
+   "violations": 7.9367396593673964,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 12
+  },
+  {
+   "forecast": "lightgbm",
+   "controller": "stochastic",
+   "episodes": 822,
+   "exceedance_kw": 1443.2724608608153,
+   "throughput_kwh": 344.67712585596934,
+   "change_vs_uncontrolled_pct": -0.766235879043685,
+   "change_ci95_pct": [
+    -1.600695315926559,
+    0.05567225202202875
+   ],
+   "reduction_per_mwh": 32.33246981381274,
+   "violations": 7.9939172749391725,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 17
+  },
+  {
+   "forecast": "lightgbm",
+   "controller": "stochastic_skill",
+   "episodes": 822,
+   "exceedance_kw": 1466.4963093303845,
+   "throughput_kwh": 252.11790243260123,
+   "change_vs_uncontrolled_pct": 0.8305450223500229,
+   "change_ci95_pct": [
+    -0.033977137305202895,
+    1.7384269283359444
+   ],
+   "reduction_per_mwh": -47.91244725490457,
+   "violations": 8.004866180048662,
+   "skill_gated_fraction": 0.5607765612327656,
+   "safety_violations": 0,
+   "solver_failures": 17
+  },
+  {
+   "forecast": "lightgbm",
+   "controller": "graded_mpc",
+   "episodes": 822,
+   "exceedance_kw": 1448.8889385769182,
+   "throughput_kwh": 139.104774879479,
+   "change_vs_uncontrolled_pct": -0.38006885931271794,
+   "change_ci95_pct": [
+    -0.955687531132053,
+    0.15183430881913842
+   ],
+   "reduction_per_mwh": 39.738284008840736,
+   "violations": 7.802919708029197,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 4
+  },
+  {
+   "forecast": "lightgbm",
+   "controller": "lowpass_fast",
+   "episodes": 822,
+   "exceedance_kw": 1449.7200804442862,
+   "throughput_kwh": 137.53125302770528,
+   "change_vs_uncontrolled_pct": -0.32292279836158194,
+   "change_ci95_pct": [
+    -0.9164862329101474,
+    0.2709002844668975
+   ],
+   "reduction_per_mwh": 34.1496429384851,
+   "violations": 7.773722627737226,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "lightgbm",
+   "controller": "graded_lowpass",
+   "episodes": 822,
+   "exceedance_kw": 1449.9637573166153,
+   "throughput_kwh": 58.18542095699189,
+   "change_vs_uncontrolled_pct": -0.30616853059430055,
+   "change_ci95_pct": [
+    -0.6147090909216301,
+    -0.031075288769490467
+   ],
+   "reduction_per_mwh": 76.53061949558213,
+   "violations": 7.7700729927007295,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "lightgbm_spatial",
+   "controller": "uncontrolled",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "lightgbm_spatial",
+   "controller": "heuristic",
+   "episodes": 822,
+   "exceedance_kw": 1444.2213299882262,
+   "throughput_kwh": 8.181309699802195,
+   "change_vs_uncontrolled_pct": -0.7009953525841073,
+   "change_ci95_pct": [
+    -0.9359006486881017,
+    -0.47158539444602804
+   ],
+   "reduction_per_mwh": 1246.181114508509,
+   "violations": 7.754257907542579,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "lightgbm_spatial",
+   "controller": "adaptive",
+   "episodes": 822,
+   "exceedance_kw": 1350.0220159564094,
+   "throughput_kwh": 606.1155819728255,
+   "change_vs_uncontrolled_pct": -7.177771403180888,
+   "change_ci95_pct": [
+    -8.222868329603333,
+    -6.259995919167871
+   ],
+   "reduction_per_mwh": 172.2356441190058,
+   "violations": 7.7798053527980535,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 12
+  },
+  {
+   "forecast": "lightgbm_spatial",
+   "controller": "stochastic",
+   "episodes": 822,
+   "exceedance_kw": 1366.2943564968477,
+   "throughput_kwh": 399.7290860770401,
+   "change_vs_uncontrolled_pct": -6.058948972437177,
+   "change_ci95_pct": [
+    -7.022761976896043,
+    -5.085233505869192
+   ],
+   "reduction_per_mwh": 220.45522880522435,
+   "violations": 7.7749391727493915,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 17
+  },
+  {
+   "forecast": "lightgbm_spatial",
+   "controller": "stochastic_skill",
+   "episodes": 822,
+   "exceedance_kw": 1394.2445462600876,
+   "throughput_kwh": 321.25847935478373,
+   "change_vs_uncontrolled_pct": -4.137203346911251,
+   "change_ci95_pct": [
+    -5.201012911590348,
+    -2.9918923690943773
+   ],
+   "reduction_per_mwh": 187.30144489517355,
+   "violations": 7.805352798053528,
+   "skill_gated_fraction": 0.43603000811030007,
+   "safety_violations": 0,
+   "solver_failures": 16
+  },
+  {
+   "forecast": "lightgbm_spatial",
+   "controller": "graded_mpc",
+   "episodes": 822,
+   "exceedance_kw": 1392.1708290741008,
+   "throughput_kwh": 196.11351970798393,
+   "change_vs_uncontrolled_pct": -4.279784022194888,
+   "change_ci95_pct": [
+    -4.919305152914523,
+    -3.638860501811411
+   ],
+   "reduction_per_mwh": 317.3972638227564,
+   "violations": 7.63625304136253,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 7
+  },
+  {
+   "forecast": "lightgbm_spatial",
+   "controller": "lowpass_fast",
+   "episodes": 822,
+   "exceedance_kw": 1381.3955793676903,
+   "throughput_kwh": 175.9066511944436,
+   "change_vs_uncontrolled_pct": -5.0206480078297036,
+   "change_ci95_pct": [
+    -5.649248402560054,
+    -4.4715997939745575
+   ],
+   "reduction_per_mwh": 415.11303731010383,
+   "violations": 7.524330900243309,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "lightgbm_spatial",
+   "controller": "graded_lowpass",
+   "episodes": 822,
+   "exceedance_kw": 1405.6824025284031,
+   "throughput_kwh": 88.62575616722081,
+   "change_vs_uncontrolled_pct": -3.350781128127663,
+   "change_ci95_pct": [
+    -3.76291016820934,
+    -3.0007218671786644
+   ],
+   "reduction_per_mwh": 549.8889172545845,
+   "violations": 7.644768856447689,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "upstream",
+   "controller": "uncontrolled",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "upstream",
+   "controller": "heuristic",
+   "episodes": 822,
+   "exceedance_kw": 1439.4352392863996,
+   "throughput_kwh": 11.1500976125115,
+   "change_vs_uncontrolled_pct": -1.0300682121073181,
+   "change_ci95_pct": [
+    -1.2771100725655264,
+    -0.7468822384695649
+   ],
+   "reduction_per_mwh": 1343.6191199666944,
+   "violations": 7.744525547445256,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "upstream",
+   "controller": "adaptive",
+   "episodes": 822,
+   "exceedance_kw": 1342.1963369092805,
+   "throughput_kwh": 598.8714428821621,
+   "change_vs_uncontrolled_pct": -7.715834457599537,
+   "change_ci95_pct": [
+    -8.956935462299757,
+    -6.577059928541516
+   ],
+   "reduction_per_mwh": 187.3864383626415,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 19
+  },
+  {
+   "forecast": "upstream",
+   "controller": "stochastic",
+   "episodes": 822,
+   "exceedance_kw": 1357.1219484320802,
+   "throughput_kwh": 397.7559035306809,
+   "change_vs_uncontrolled_pct": -6.689607841780139,
+   "change_ci95_pct": [
+    -7.75497087694731,
+    -5.643190780843788
+   ],
+   "reduction_per_mwh": 244.60925490318957,
+   "violations": 7.810218978102189,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 20
+  },
+  {
+   "forecast": "upstream",
+   "controller": "stochastic_skill",
+   "episodes": 822,
+   "exceedance_kw": 1394.238104078575,
+   "throughput_kwh": 316.4728787870507,
+   "change_vs_uncontrolled_pct": -4.137646286091489,
+   "change_ci95_pct": [
+    -5.306361537361844,
+    -2.963376664110984
+   ],
+   "reduction_per_mwh": 190.154112984776,
+   "violations": 7.8345498783454985,
+   "skill_gated_fraction": 0.39378041362530414,
+   "safety_violations": 0,
+   "solver_failures": 17
+  },
+  {
+   "forecast": "upstream",
+   "controller": "graded_mpc",
+   "episodes": 822,
+   "exceedance_kw": 1376.0580275462082,
+   "throughput_kwh": 202.05486739262318,
+   "change_vs_uncontrolled_pct": -5.387637175017463,
+   "change_ci95_pct": [
+    -6.2285334487675925,
+    -4.581006083550999
+   ],
+   "reduction_per_mwh": 387.8090000652834,
+   "violations": 7.654501216545012,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 7
+  },
+  {
+   "forecast": "upstream",
+   "controller": "lowpass_fast",
+   "episodes": 822,
+   "exceedance_kw": 1365.1923265638068,
+   "throughput_kwh": 187.6423926749947,
+   "change_vs_uncontrolled_pct": -6.134720236280476,
+   "change_ci95_pct": [
+    -6.866354840866128,
+    -5.457174403216693
+   ],
+   "reduction_per_mwh": 475.50234140746204,
+   "violations": 7.442822384428224,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "upstream",
+   "controller": "graded_lowpass",
+   "episodes": 822,
+   "exceedance_kw": 1392.8320199798245,
+   "throughput_kwh": 97.47271948419332,
+   "change_vs_uncontrolled_pct": -4.234323124022973,
+   "change_ci95_pct": [
+    -4.7967957008630755,
+    -3.7609121115518307
+   ],
+   "reduction_per_mwh": 631.8147680103185,
+   "violations": 7.542579075425791,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "perfect",
+   "controller": "uncontrolled",
+   "episodes": 822,
+   "exceedance_kw": 1454.416723628065,
+   "throughput_kwh": 0.0,
+   "change_vs_uncontrolled_pct": 0.0,
+   "change_ci95_pct": [
+    0.0,
+    0.0
+   ],
+   "reduction_per_mwh": null,
+   "violations": 7.751824817518248,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "perfect",
+   "controller": "heuristic",
+   "episodes": 822,
+   "exceedance_kw": 56.12991769312884,
+   "throughput_kwh": 305.63731119402223,
+   "change_vs_uncontrolled_pct": -96.14072660323158,
+   "change_ci95_pct": [
+    -97.32172590439971,
+    -95.00217615315114
+   ],
+   "reduction_per_mwh": 4574.987263408057,
+   "violations": 0.24939172749391728,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "perfect",
+   "controller": "adaptive",
+   "episodes": 822,
+   "exceedance_kw": 4.512060960833528,
+   "throughput_kwh": 278.70889422887115,
+   "change_vs_uncontrolled_pct": -99.68976835266457,
+   "change_ci95_pct": [
+    -99.87008557290417,
+    -99.48071758056876
+   ],
+   "reduction_per_mwh": 5202.21884801636,
+   "violations": 0.0267639902676399,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 2
+  },
+  {
+   "forecast": "perfect",
+   "controller": "stochastic",
+   "episodes": 822,
+   "exceedance_kw": 5.43881894335548,
+   "throughput_kwh": 259.07722868591173,
+   "change_vs_uncontrolled_pct": -99.62604810196432,
+   "change_ci95_pct": [
+    -99.78836881850839,
+    -99.43674677221657
+   ],
+   "reduction_per_mwh": 5592.841609562512,
+   "violations": 0.17274939172749393,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 5
+  },
+  {
+   "forecast": "perfect",
+   "controller": "stochastic_skill",
+   "episodes": 822,
+   "exceedance_kw": 6.676024096029503,
+   "throughput_kwh": 258.9386350230341,
+   "change_vs_uncontrolled_pct": -99.54098271921848,
+   "change_ci95_pct": [
+    -99.75679390974722,
+    -99.3102813395523
+   ],
+   "reduction_per_mwh": 5591.057122098641,
+   "violations": 0.17639902676399027,
+   "skill_gated_fraction": 0.028310016220600163,
+   "safety_violations": 0,
+   "solver_failures": 5
+  },
+  {
+   "forecast": "perfect",
+   "controller": "graded_mpc",
+   "episodes": 822,
+   "exceedance_kw": 6.676024096029503,
+   "throughput_kwh": 258.9386350230341,
+   "change_vs_uncontrolled_pct": -99.54098271921848,
+   "change_ci95_pct": [
+    -99.75679390974722,
+    -99.3102813395523
+   ],
+   "reduction_per_mwh": 5591.057122098641,
+   "violations": 0.17639902676399027,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 5
+  },
+  {
+   "forecast": "perfect",
+   "controller": "lowpass_fast",
+   "episodes": 822,
+   "exceedance_kw": 410.4387189630144,
+   "throughput_kwh": 492.6009905807928,
+   "change_vs_uncontrolled_pct": -71.77984051646708,
+   "change_ci95_pct": [
+    -74.30033595638938,
+    -69.5607901799489
+   ],
+   "reduction_per_mwh": 2119.317712768231,
+   "violations": 3.6009732360097324,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  },
+  {
+   "forecast": "perfect",
+   "controller": "graded_lowpass",
+   "episodes": 822,
+   "exceedance_kw": 411.34804318821034,
+   "throughput_kwh": 492.1144890231349,
+   "change_vs_uncontrolled_pct": -71.7173189426689,
+   "change_ci95_pct": [
+    -74.23940941707272,
+    -69.4850976560092
+   ],
+   "reduction_per_mwh": 2119.565068101091,
+   "violations": 3.602189781021898,
+   "skill_gated_fraction": 0.0,
+   "safety_violations": 0,
+   "solver_failures": 0
+  }
+ ]
+}

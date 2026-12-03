@@ -1,0 +1,26 @@
+{
+ "stage": "sealed",
+ "site": "hill_of_towie",
+ "target": "T10",
+ "protocol_sha256": "079185f19f04d808d620ac871bd4a4cc29d13f41445194ef1e8a50fc9580365f",
+ "git_head": "9f4ac5b73c48e5ada1ae535348a86f04981fc11f",
+ "started_utc": "2026-12-03T23:03:11.884530+00:00",
+ "environment": {
+  "python": "3.12.5",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "platform": "Windows-11-10.0.26200-SP0"
+ },
+ "completed_utc": "2026-12-03T23:26:20.756533+00:00",
+ "file_sha256": {
+  "REPORT.md": "c85d42e1f2f26ebf6e5e1294b6b4b5495db7d2c4c87a364e109afbfe9d04e5fd",
+  "STARTED.json": "100ed903bf1674c04a7ab1e243c4b11605ea1f62dc37bac61293072bbccbb823",
+  "forecast_skill.json": "01e1afe62290c676ec1f723137f3e26d939d807dfe06b53219099720aec7eba2",
+  "prepare.json": "58d77c9422d05d3190e13bbfc5ddf5b06f3d9f1a6fabf6c94eba806013b6221a",
+  "results_stride1.json": "e55377e13376c724a6203ad2716e8d6900c236cd96b05cfc0947d7eb7dd7d719",
+  "series.npz": "9519991a48f5cc0e3142e253418a4b34a5743e811e3c26798f57b402f798fa58",
+  "tests.json": "96fa968f04cb9f297ab2722c53ea71fe55df9436b00b411f957b47d5f864017d"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "stage": "sealed",
+ "site": "hill_of_towie",
+ "target": "T10",
+ "protocol_sha256": "079185f19f04d808d620ac871bd4a4cc29d13f41445194ef1e8a50fc9580365f",
+ "git_head": "9f4ac5b73c48e5ada1ae535348a86f04981fc11f",
+ "started_utc": "2026-12-03T23:03:11.884530+00:00",
+ "environment": {
+  "python": "3.12.5",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "platform": "Windows-11-10.0.26200-SP0"
+ }
+}
