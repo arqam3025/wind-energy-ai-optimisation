@@ -69,3 +69,29 @@ upstream_delta − lightgbm_spatial: G −7.4 [−19.4, +4.8]; lowpass −18.0 [
 
 Next: a second development check on 2022–2023 (the AeroUp roll-out years), the 2024 validation
 check, then the protocol draft for the author's approval.
+
+## Second development check: fit 2016–2021, evaluate 2022–2023 (AeroUp roll-out years), every second episode (818 episodes)
+
+Forecast skill (84,817 decisions): persistence 0.000; lightgbm 0.100; lightgbm_spatial 0.116;
+**upstream 0.133**; upstream_delta 0.140 (ramp correlation 0.26 / 0.26 / 0.25 for spatial / upstream / delta).
+
+| Controller | lightgbm_spatial | upstream |
+|---|---|---|
+| G = graded_mpc | −3.76% (167 kWh) | −3.59% (174 kWh) |
+| P = stochastic_skill | −2.39% (277) | −3.21% (274) |
+| adaptive MPC | −5.41% (560) | −5.26% (561) |
+| lowpass_fast | −4.82% (163) | −4.79% (168) |
+
+**Paired upstream − lightgbm_spatial:** G +1.9 kW [−4.9, +8.4] (p = 0.59); P −9.4 kW [−21.7, +2.9]
+(p = 0.072); adaptive +1.8 kW [−11.0, +14.6]; lowpass +0.3 kW [−5.8, +6.4]; graded_lowpass −0.2 kW.
+
+**Finding.** The upstream forecaster improves forecast skill in both development periods
+(2021: 0.160 → 0.166; 2022–2023: 0.116 → 0.133). However, the closed-loop gain seen in 2021 does
+**not** replicate in 2022–2023: there the difference for G and the low-pass filter is
+indistinguishable from zero. Across all development data the closed-loop benefit is
+**inconsistent**, and the 2021 effect may partly be chance.
+
+The graded switch's Stage 5 result replicates in both periods with either forecast: G matches or
+beats P with about 40% less throughput. With persistence, the switch keeps the battery idle.
+Adaptive MPC with persistence slightly increased exceedance in 2022–2023 (+0.45%), which is the
+harm the switch exists to prevent.
