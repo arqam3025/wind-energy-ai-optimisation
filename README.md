@@ -27,7 +27,7 @@ wears the battery. WindGrid is a forecast-aware battery dispatch system that:
 
 ## Results
 
-Three pre-registered studies. Each protocol was frozen and its SHA-256 recorded before its test
+Four pre-registered studies. Each protocol was frozen and its SHA-256 recorded before its test
 data was opened, and each test ran once from a clean checkout.
 
 | Study | Test data | Outcome |
@@ -35,6 +35,7 @@ data was opened, and each test ran once from a clean checkout.
 | Simulation | 18,900 held-out episodes | 13/13 hypotheses supported; 87–99% less ramp exceedance with skilful forecasts |
 | Kelmarsh wind farm | sealed 2023–2024, 2,048 episodes | 4/4 supported; −3.2% exceedance, 73% less battery use than adaptive MPC |
 | Penmanshiel wind farm (no re-tuning) | sealed 2023–2024, 2,067 episodes | 6/6 supported; graded guardrail: same reduction as the binary switch with **47% less battery throughput** |
+| Hill of Towie wind farm (21 turbines, upstream sensing) | sealed 2025, 822 episodes | 6/6 supported; farm-wide **upstream-sensing forecaster: 26% more ramp reduction** with the same battery; graded guardrail replicated (36% less throughput) |
 
 ![Reduction versus battery use at the second wind farm](docs/figures_stage5_second_site/fig7_second_site.png)
 
@@ -144,21 +145,21 @@ Production-style delivery, fully automated ([details](docs/DEPLOYMENT.md)):
 | `windgrid/` | Production package: dispatch service, REST API, CLI, closed-loop simulator, demo sample |
 | `publication_v2/stage2/` | Forecasting contract (14 causal features, six horizons) and conformal intervals |
 | `publication_v2/stage31/`–`stage33/` | Battery MILP, synthetic wind, stochastic MPC, skill switch, simulation study |
-| `publication_v2/stage4/`, `stage5/` | Kelmarsh and Penmanshiel real-data pipelines, graded switch, low-pass baseline, frozen runners |
+| `publication_v2/stage4/`–`stage6/` | Kelmarsh, Penmanshiel and Hill of Towie pipelines, graded switch, low-pass baseline, upstream-sensing forecaster, frozen runners |
 | `app/` | WindGrid AI dashboard (Streamlit): Controller Lab, real-data validation, research pages |
 | `docs/` | Manuscript, protocols, results, figures, data admission records |
 | `src/windresearch/`, `scripts/`, `audits/` | Earlier retrospective XGBoost study, preserved ([history](docs/legacy/README_windgrid_dashboard_phase.md)) |
 
 **Research documents:** [manuscript](docs/MANUSCRIPT.md) · [how to run every stage](docs/HOW_TO_RUN.md) ·
 results ([simulation](docs/STAGE33_CONFIRMATORY_RESULTS.md), [Kelmarsh](docs/STAGE4_REAL_DATA_RESULTS.md),
-[Penmanshiel](docs/STAGE5_SECOND_SITE_RESULTS.md)) · protocols ([simulation](docs/STAGE33_CONFIRMATORY_PROTOCOL.md),
-[Kelmarsh](docs/STAGE4_CONFIRMATORY_PROTOCOL.md), [Penmanshiel](docs/STAGE5_CONFIRMATORY_PROTOCOL.md)) ·
+[Penmanshiel](docs/STAGE5_SECOND_SITE_RESULTS.md), [Hill of Towie](docs/STAGE6_THIRD_SITE_RESULTS.md)) · protocols ([simulation](docs/STAGE33_CONFIRMATORY_PROTOCOL.md),
+[Kelmarsh](docs/STAGE4_CONFIRMATORY_PROTOCOL.md), [Penmanshiel](docs/STAGE5_CONFIRMATORY_PROTOCOL.md), [Hill of Towie](docs/STAGE6_CONFIRMATORY_PROTOCOL.md)) ·
 [research branch history](docs/legacy/README_research_branch.md)
 
 ## Licence, data and citation
 
 - **Code:** [MIT](LICENSE).
-- **Data:** Kelmarsh (DOI 10.5281/zenodo.16807551) and Penmanshiel (DOI 10.5281/zenodo.16807304)
-  SCADA data are CC-BY-4.0. The raw data is not redistributed, apart from the small attributed demo
+- **Data:** Kelmarsh (DOI 10.5281/zenodo.16807551), Penmanshiel (DOI 10.5281/zenodo.16807304) and
+  Hill of Towie (DOI 10.5281/zenodo.20204946) SCADA data are CC-BY-4.0. The raw data is not redistributed, apart from the small attributed demo
   sample in `windgrid/data/`.
 - **Citation:** see [CITATION.cff](CITATION.cff). The manuscript is an unpublished MSc working draft.

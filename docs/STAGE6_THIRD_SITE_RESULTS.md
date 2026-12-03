@@ -15,7 +15,7 @@ the sealed year was opened).
 
 U = upstream-sensing forecaster; S = the Stage 4/5 neighbour forecaster (5 nearest turbines);
 G = graded switch; P = binary switch. U (as a number) is the mean uncontrolled exceedance,
-1,450 kW per episode.
+1,454 kW per episode.
 
 ## 1. Primary hypotheses (Holm across six, one-sided, α = 0.05)
 

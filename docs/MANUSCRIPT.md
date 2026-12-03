@@ -32,8 +32,13 @@ for a graded variant of the switch, which scales the plan by the released skill 
 it on or off. It matches the binary switch's reduction (3.7% against 3.3%) with 47% less battery
 throughput, and replicates all four Kelmarsh findings. Adaptive MPC and a forecast-driven low-pass
 filter reduce exceedance more (7.0% and 5.5%) but at a higher cost per kW avoided; the graded weight,
-not the optimiser, carries the efficiency gain. All code, protocols, development history and
-checksummed results are released.
+not the optimiser, carries the efficiency gain. A fourth pre-registered test at a third wind farm
+(Hill of Towie, sealed 2025, 822 episodes) confirms all six hypotheses. The graded switch again
+matches the binary switch with 36% less throughput. A direction-aware upstream-sensing forecaster,
+which uses all turbines of the farm, lets the same controller remove 26% more ramp exceedance
+(4.3% → 5.4%) with no material extra battery use, even though its forecast skill improves only
+slightly (0.180 → 0.184). All code, protocols, development history and checksummed results are
+released.
 
 ## 1. Introduction (outline with key claims)
 
@@ -57,7 +62,9 @@ checksummed results are released.
      history, including rejected hypotheses and negative results;
    - C5: a graded skill weight that scales any controller's dispatch by the released skill, and a
      sealed two-site real-data evaluation (Kelmarsh and Penmanshiel) against an industry-style
-     low-pass filter baseline.
+     low-pass filter baseline;
+   - C6: a direction-aware upstream-sensing forecaster built from farm-wide SCADA, and a sealed
+     third-site evaluation (Hill of Towie) showing that it improves closed-loop ramp control.
 
 ## 2. Methods
 
@@ -163,7 +170,24 @@ and E_ref at 65% SOC; the battery covers the difference within its limits. A gra
 the filter's battery flow by the same weight w. The filter was added as a baseline during Kelmarsh
 development (Week 1), after the sealed Kelmarsh test.
 
-### 2.10 Evaluation protocol and statistics
+### 2.10 Upstream-sensing forecaster (Stage 6)
+
+At each decision the farm wind direction θ is the circular mean of the nacelle positions. Each
+other turbine j receives an upwind weight u_j = max(0, cos(b_j − θ))⁴, where b_j is the bearing
+from the target turbine to j; turbines beside or behind the target receive no weight. The
+forecaster adds the following to the Stage 2 features:
+- the u-weighted upwind power, power change (10 and 30 min), wind speed and wind-speed change;
+- the gap between upwind and target power (the "incoming wave");
+- the total upwind weight and the along-wind lead time;
+- farm-state features: farm power change, the spread across turbines, and the fraction of turbines
+  currently ramping.
+
+One LightGBM model per horizon is fitted with the Stage 2 defaults. All features use only data
+released at the decision (code: `publication_v2/stage6/features.py`). The design and its
+development history, including a development period without benefit, are documented in
+`docs/STAGE6_DEVELOPMENT_NOTES.md`.
+
+### 2.11 Evaluation protocol and statistics
 
 Design decisions were made on development seeds (1000–1005) and are documented with every round,
 including rejected hypotheses (`docs/STAGE33_DEVELOPMENT_NOTES.md`). The confirmatory protocol
@@ -383,6 +407,48 @@ runs.
 every controller, neighbour forecast, with week-block 95% CIs. (b) Binary switch P (open) to graded
 switch G (filled) in the development, validation and sealed periods.
 
+### 3.10 Third site and upstream sensing (Hill of Towie, sealed 2025)
+
+Hill of Towie (Scotland; 21 × 2.3 MW; DOI 10.5281/zenodo.20204946, CC-BY-4.0) [CITE: dataset]
+provides a third, larger farm.
+- **Design:** the control unit is the central turbine T10, and the other 20 turbines are forecast
+  inputs. The split (development 2016–2023, validation 2024, sealed test 2025) was committed before
+  any data was read. 2026 was excluded because a yaw-control trial switched turbine behaviour every
+  50 minutes.
+- **Development:** the upstream forecaster improved closed-loop control in 2021 but not in
+  2022–2023, the years of a farm-wide blade retrofit. It improved control again in the 2024
+  validation year.
+- **Protocol:** it stated this mixed history before the freeze (SHA-256 `079185f1…`), and the
+  hypotheses were not changed after any check.
+- **Run:** the sealed run had no deviations. The upstream forecaster requires most of the farm to
+  report, so the paired set is the 822 of 1,046 eligible episodes in which it was available
+  (51 weeks).
+
+**All six primary hypotheses are supported** (Table 4).
+
+**Table 4.** Third-site primary tests, Holm-adjusted, n = 51 weeks. U = upstream-sensing
+forecaster, S = the Stage 4/5 neighbour forecaster; U (kW) = 1,454.
+
+| Test | Contrast | Mean difference [95% CI] | p (Holm) |
+|---|---|---|---|
+| U1: upstream lowers exceedance for G | G(U) − G(S) | −16.1 kW [−25.2, −7.3] | 2.5e−03 |
+| U2: upstream lowers exceedance for the low-pass filter | LP(U) − LP(S) | −16.2 kW [−23.9, −9.4] | 4.0e−04 |
+| U3: G reduces exceedance vs no battery | G(U) − none | −78.4 kW [−100.0, −58.0] (−5.4%) | 7.2e−09 |
+| U4: G uses less throughput than P | G(U) − P(U) | −114.4 kWh [−139.5, −91.0] | 1.7e−09 |
+| U5: G non-inferior to P (m = 14.5 kW) | G(U) − P(U) | −18.2 kW [−27.1, −9.3] | 1.1e−06 |
+| U6: no material extra throughput (m = 19.6 kWh) | G(U) − G(S) | +5.9 kWh [−3.9, +16.0] | 2.5e−03 |
+
+**Upstream sensing.** With identical controllers and battery, the upstream forecaster raises G's
+reduction from 4.28% to 5.39% (+26%) and the low-pass filter's from 5.02% to 6.13%. Overall
+forecast skill rises only from 0.180 to 0.184 (ramp correlation 0.27 → 0.28). The gain therefore
+comes from better timing of ramps, which a pooled error score barely registers.
+
+**Graded switch at a third site.** G again matches or beats P (−18.2 kW) with 36% less throughput.
+With the weak Stage 2 forecast, the binary switch is marginally harmful (+0.83%, CI touching zero)
+while G is not (−0.38%). With persistence, every skill-aware controller stays idle, whereas
+unswitched stochastic MPC adds +0.66% exceedance. No safety violation occurred in 32,880 episode
+runs. With a perfect forecast, the MPCs remove more than 99.5%.
+
 ## 4. Discussion
 
 **When does forecast-driven storage control pay?** The confirmatory results support a simple
@@ -440,11 +506,15 @@ the literature before submission [CITE: closest related work].
 
 ## 5. Limitations
 
-- The large effects are synthetic. Real-data confirmation covers two wind farms from the same
-  dataset provider in the UK (Kelmarsh and Penmanshiel), with one turbine as the control unit at each
-  and SCADA-only forecasts. There, the benefit is small (−3.2% to −3.7%) because the forecasts have
-  little ramp skill. Other regions, farm-level control, and forecasts using NWP, lidar or upstream
-  measurements remain to be tested.
+- The large effects are synthetic. Real-data confirmation covers three UK wind farms (Kelmarsh,
+  Penmanshiel and Hill of Towie), with one turbine as the control unit at each and SCADA-only
+  forecasts. There, the benefit is small (−3.2% to −5.4%) because the forecasts have little ramp
+  skill. Other regions, farm-level control, and forecasts using NWP, lidar or neighbouring farms
+  remain to be tested.
+- The upstream forecaster needs most turbines to report. It was available in 79% of eligible
+  sealed episodes, and a fallback for missing inputs was not tested. Its closed-loop benefit was
+  absent in one of three pre-freeze periods (2022–2023). Lead times inside a 3 km farm are only
+  about 1–4 minutes.
 - The graded-switch end points and the low-pass baseline were designed after the Kelmarsh sealed
   test had been seen, and were confirmed only at Penmanshiel. The graded controller was not run on
   the sealed Kelmarsh years. The low-pass comparisons and the economic view are secondary or
@@ -481,3 +551,5 @@ percentile. The full deviation log is released with the results
 The Kelmarsh run had the loader deviation described in Section 3.8. The Penmanshiel run (tag
 `stage5-protocol-frozen`, commit `1fa4b9c`) ran once with no deviations; its run record, including
 the SHA-256 of every output, is in `publication_v2/stage5/results/penmanshiel_sealed/run_record/`.
+The Hill of Towie run (tag `stage6-protocol-frozen`, commit `9f4ac5b`) ran once with no deviations;
+its run record is in `publication_v2/stage6/results/hot_sealed_2025/run_record/`.
