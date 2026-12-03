@@ -53,7 +53,7 @@ SIGNALS = {
     'wind_ms': ('tblSCTurbine', 'wtc_AcWindSp_mean'),
     'nacelle_deg': ('tblSCTurbine', 'wtc_NacelPos_mean'),
 }
-CACHE_VERSION = 2
+CACHE_VERSION = 3
 
 
 def _md5(path: Path) -> str:
@@ -116,6 +116,9 @@ def _read_table(zf: zipfile.ZipFile, table: str, columns, year: int, source: str
         with zf.open(member) as handle:
             parts.append(pd.read_csv(handle, usecols=['TimeStamp', 'StationId', *columns], encoding='utf-8-sig'))
     frame = pd.concat(parts, ignore_index=True)
+    # Parse before de-duplicating: a monthly boundary may be written as '2017-07-01' in one file and
+    # '2017-07-01 00:00:00' in the next (the same instant). Midnights written as a bare date are ISO 8601.
+    frame['TimeStamp'] = pd.to_datetime(frame['TimeStamp'], format='ISO8601', utc=True)
     return _deduplicate(frame, columns, f'{source}:{table}')
 
 
@@ -129,7 +132,7 @@ def _build_year(year: int, path: Path) -> dict:
     with zipfile.ZipFile(path) as zf:
         for table, pairs in by_table.items():
             frame = _read_table(zf, table, [c for _, c in pairs], year, source)
-            times = pd.to_datetime(frame['TimeStamp'], format='%Y-%m-%d %H:%M:%S', utc=True)
+            times = frame['TimeStamp']
             previous_year_end = times == pd.Timestamp(f'{year}-01-01 00:00', tz='UTC')
             frame, times = frame[~previous_year_end], times[~previous_year_end]
             if not times.isin(grid).all():
