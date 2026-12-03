@@ -95,3 +95,18 @@ The graded switch's Stage 5 result replicates in both periods with either foreca
 beats P with about 40% less throughput. With persistence, the switch keeps the battery idle.
 Adaptive MPC with persistence slightly increased exceedance in 2022–2023 (+0.45%), which is the
 harm the switch exists to prevent.
+
+## Validation check: fit 2016–2023, evaluate 2024 (every episode: 932 episodes, 53 weeks)
+
+Forecast skill: spatial 0.168, **upstream 0.173** (ramp correlation 0.27 → 0.28).
+Paired upstream − spatial: G −8.5 kW [−16.7, −0.5] (p = 0.016, +9.5 kWh); low-pass −13.6 kW
+[−19.8, −7.1]; adaptive −15.6 kW [−28.8, −2.3]; P −2.3 kW [−14.9, +9.9].
+The U1–U6 analysis code run on 2024: all six would be supported (U1 p_Holm = 0.016;
+U6 +9.5 kWh against a 20.0 kWh margin).
+
+**No defects:** no safety violations; with persistence the skill-aware controllers stay idle while
+adaptive MPC adds +0.54% exceedance; the perfect forecast reaches −99.7%. No change was made after
+the validation check.
+
+**Summary across the three pre-freeze periods:** the forecast-skill gain is consistent
+(+0.005 to +0.017). The closed-loop gain for G appears in 2021 and 2024 but not in 2022–2023.

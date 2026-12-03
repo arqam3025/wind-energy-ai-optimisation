@@ -84,8 +84,10 @@ All results are reported, whatever the outcome.
   - 2021 (half the episodes): U1 effect −12.6 kW [−24.8, −0.6], but not supported after Holm
     correction (p = 0.067).
   - 2022–2023: G +1.9 kW [−4.9, +8.4]; low-pass +0.3 kW [−5.8, +6.4], so no gain.
-- **Expected outcome:** U1, U2 and U6 may well not be supported. U3–U5 replicated in both
-  development periods.
+  - 2024 validation (full year): G −8.5 kW [−16.7, −0.5]; low-pass −13.6 kW [−19.8, −7.1]; the
+    U1–U6 code ran without defects, and all six would be supported on 2024.
+- **Expected outcome:** the closed-loop gain for G appeared in 2 of 3 periods, so U1, U2 and U6
+  are uncertain. U3–U5 replicated in every period.
 - The hypotheses were kept unchanged after the 2022–2023 check. A non-significant result is
   reported as such and not re-analysed.
 
