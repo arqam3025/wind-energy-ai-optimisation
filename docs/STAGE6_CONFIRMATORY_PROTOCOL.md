@@ -77,10 +77,17 @@ U is the mean uncontrolled exceedance per episode in the test set.
 
 All results are reported, whatever the outcome.
 
-Development expectation, stated in advance: on half of 2021, the U1 effect was −12.6 kW
-[−24.8, −0.6], and U1 and U6 were not supported after Holm correction (p = 0.067 each). The sealed
-year has about twice as many episodes. A non-significant U1 would be reported as such, not
-re-analysed.
+**Development expectation, stated in advance** (`docs/STAGE6_DEVELOPMENT_NOTES.md`):
+- **Forecast skill:** the upstream forecaster improved skill in both development periods
+  (2021: 0.160 → 0.166; 2022–2023: 0.116 → 0.133).
+- **Closed-loop benefit:** inconsistent.
+  - 2021 (half the episodes): U1 effect −12.6 kW [−24.8, −0.6], but not supported after Holm
+    correction (p = 0.067).
+  - 2022–2023: G +1.9 kW [−4.9, +8.4]; low-pass +0.3 kW [−5.8, +6.4], so no gain.
+- **Expected outcome:** U1, U2 and U6 may well not be supported. U3–U5 replicated in both
+  development periods.
+- The hypotheses were kept unchanged after the 2022–2023 check. A non-significant result is
+  reported as such and not re-analysed.
 
 ## 5. Secondary analyses (descriptive; no multiplicity claims)
 
