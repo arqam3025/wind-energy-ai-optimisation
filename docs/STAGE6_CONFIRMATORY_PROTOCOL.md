@@ -1,6 +1,6 @@
 # Stage 6 confirmatory protocol: upstream-sensing forecaster at a third site (Hill of Towie, sealed 2025)
 
-**Status: DRAFT, not frozen.** It becomes binding from the commit that writes its SHA-256 into
+**Status: FROZEN on 2026-12-03, approved by the study author.** It is binding from the commit that writes its SHA-256 into
 `publication_v2/stage6/confirmatory.py` (`PROTOCOL_SHA256`); that commit is the frozen commit. The
 sealed year 2025 is downloaded and MD5-verified but has not been read.
 

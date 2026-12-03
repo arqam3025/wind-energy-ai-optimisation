@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL = ROOT / 'docs' / 'STAGE6_CONFIRMATORY_PROTOCOL.md'
-PROTOCOL_SHA256 = None  # set when the protocol is frozen
+PROTOCOL_SHA256 = '079185f19f04d808d620ac871bd4a4cc29d13f41445194ef1e8a50fc9580365f'  # frozen 2026-12-03
 FORECASTS = ('persistence', 'lightgbm', 'lightgbm_spatial', 'upstream', 'perfect')
 
 
