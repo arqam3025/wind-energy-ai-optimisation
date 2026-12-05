@@ -189,7 +189,7 @@ week-block 95% CI):
 3. At high aggressiveness the curves meet (2021) or β = 1 is worse (2022–23). Both forecasts hit a
    ceiling (~7.7% and ~5%), consistent with the forecast-quality bottleneck from Stage 6.
 4. Example operating point (chosen post hoc, so **not** a result): β = 1 at `skill_full` = 0.45
-   matches U's default reduction (6.22% vs 6.25%; 4.20% vs 4.10%) with **22–27% less throughput**
+   matches U's default reduction (6.22% vs 6.25%; 4.20% vs 4.10%) with **21–27% less throughput**
    (113 vs 144; 123 vs 169 kWh). Confirming this would need fresh data.
 
 **[YOU]: decide how to present this; it is the most thesis-worthy part of Stage 7.**
