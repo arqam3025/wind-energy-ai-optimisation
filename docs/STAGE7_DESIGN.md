@@ -108,3 +108,38 @@ Observations (descriptive, 2021 only):
   whereas the graded weight damps it.
 - The ramp-target baseline `upstream_delta` saves throughput (−16 kWh for G) but slightly increases
   exceedance (+4.8 kW).
+
+## 7. Check result (2022–2023, β = 1 fixed in `032f885`)
+
+Run: fit 2016–2021, evaluate 2022–2023 (the AeroUp retrofit years), 1,636 paired episodes.
+Outputs are in `publication_v2/stage7/results/check_2022_2023/`.
+
+| Paired vs U (β = 0) | G (graded) | P (binary) | Low-pass filter |
+|---|---|---|---|
+| Exceedance (kW) | **−7.0 [−11.5, −2.5]** | +8.1 [+0.6, +15.6] | +1.0 [−2.0, +4.1] |
+| Throughput (kWh/episode) | +49.7 [+40.5, +59.2] | +56.3 [+45.8, +67.1] | +53.2 [+47.8, +58.8] |
+| Reduction vs no battery: U → β = 1 | −4.10% → −4.72% | −3.44% → −2.73% | −5.20% → −5.11% |
+| Throughput: U → β = 1 (kWh) | 169 → 219 | 271 → 327 | 166 → 220 |
+
+Forecast skill: U 0.133, β = 1 0.115, `upstream_delta` 0.140.
+
+**Primary criterion: null.** G's throughput rises by about 50 kWh, beyond the 19.6 kWh margin.
+
+**What replicates across both periods (2021 and 2022–2023):**
+1. For G, event weighting lowers exceedance (−9.9 kW and −7.0 kW, both CIs exclude zero) at a cost of
+   about 50–56 kWh more throughput per episode (+29% to +39%). This is a consistent trade-off, not a
+   free gain.
+2. Error-based skill falls (0.166 → 0.156; 0.133 → 0.115) while G's control improves. Error skill
+   does not track control value.
+3. The binary switch P is made **worse** in both periods (+15.0 kW and +8.1 kW). The graded switch is
+   the only controller that turns the event-weighted forecast into a gain in both periods.
+4. In 2022–2023, the period in which the Stage 6 upstream features gave no gain over the neighbour
+   forecaster, event weighting still helps G.
+5. The low-pass filter benefits in 2021 (−6.3 kW) but not in 2022–2023 (+1.0 kW).
+
+**Open question (post hoc; not part of the recorded design):** is the extra reduction cheaper or
+dearer per kWh than simply running a more aggressive controller with U? Answering it needs a
+reduction-versus-throughput frontier, for example G with U across a range of graded-weight
+saturation values, on the same episodes. **[YOU]: decide whether to pursue this.**
+
+**[YOU]: interpretation in your own words.**

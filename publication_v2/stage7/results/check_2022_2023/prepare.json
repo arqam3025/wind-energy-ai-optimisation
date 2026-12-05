@@ -1,0 +1,43 @@
+{
+ "site": "hill_of_towie",
+ "stage": "check",
+ "status": "EXPLORATORY",
+ "target_turbine": "T10",
+ "fit_years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "eval_years": [
+  2022,
+  2023
+ ],
+ "betas": [
+  1.0
+ ],
+ "ramp_reference_kw": 200.0,
+ "forecasts": [
+  "persistence",
+  "upstream",
+  "upstream_delta",
+  "event_b1",
+  "perfect"
+ ],
+ "training_event_rate_per_horizon": [
+  0.1626,
+  0.1626,
+  0.1625,
+  0.1625,
+  0.1625,
+  0.1625
+ ],
+ "versions": {
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6"
+ },
+ "seconds": 31.6
+}
