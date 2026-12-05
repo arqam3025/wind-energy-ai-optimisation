@@ -78,3 +78,33 @@ direction was forecast correctly ten minutes ahead.
 | Hypothesis, choice of design, grid, ramp-timing metric (§1–4) | **[YOU]** |
 | Implementation and runs | assistant, under the author's direction |
 | Interpretation and write-up | **[YOU]** |
+
+## 6. Tuning result (2021; recorded before the 2022–2023 check)
+
+Run: fit 2016–2020, evaluate 2021, 775 paired episodes, code `54f094c`. Outputs are in
+`publication_v2/stage7/results/tune_2021/`.
+
+Paired difference versus U (β = 0) for the graded controller G, with week-block 95% CIs:
+
+| β | Forecast skill | G exceedance (kW) | G throughput (kWh/episode) | Within the 19.6 kWh margin? |
+|---|---|---|---|---|
+| 0 (U) | 0.166 | reference (−6.25% vs no battery; 144 kWh) | reference | — |
+| 1 | 0.156 | −9.9 [−17.3, −2.8] (−7.12%) | +56.4 [+43.2, +70.7] | no |
+| 3 | 0.122 | −8.6 [−19.9, +2.6] | +90.5 | no |
+| 10 | 0.025 | +12.4 [−4.6, +28.4] | +103.3 | no |
+
+**Decision under the pre-recorded rule: no β meets the throughput condition, so the tuning result
+is null.** As the rule requires, the 2022–2023 check runs with the closest candidate, **β = 1**,
+and is reported as a null on the primary criterion. The exceedance and throughput are reported
+side by side.
+
+Observations (descriptive, 2021 only):
+- Event weighting lowers the error-based skill (0.166 → 0.156 at β = 1), yet it lowers G's and the
+  low-pass filter's exceedance. This again shows that error skill does not track control value.
+- The gain costs battery use: +39% throughput for G at β = 1. G with β = 1 (−7.12%, 200 kWh)
+  still beats the binary switch P with U (−5.82%, 239 kWh) on both measures.
+- The binary switch P is **hurt** by event weighting at every β (+15 to +66 kW). The weighted
+  forecasts appear to swing more, which the all-or-nothing switch passes straight to the battery,
+  whereas the graded weight damps it.
+- The ramp-target baseline `upstream_delta` saves throughput (−16 kWh for G) but slightly increases
+  exceedance (+4.8 kW).
