@@ -143,3 +143,53 @@ reduction-versus-throughput frontier, for example G with U across a range of gra
 saturation values, on the same episodes. **[YOU]: decide whether to pursue this.**
 
 **[YOU]: interpretation in your own words.**
+
+## 8. Reduction-versus-throughput frontier (POST HOC; code `9ea4083`)
+
+Added after the check results were seen, to answer: *could the same gain be had by simply running
+G more aggressively with U?* G was run at eight saturation settings `skill_full` ∈ {0.05 … 1.00}
+(smaller = more aggressive; 0.30 is the frozen default) with both U and β = 1, on the same episodes.
+Sanity check: U at 0.30 reproduces §6–7 exactly (6.25% / 144 kWh; 4.10% / 169 kWh).
+Outputs: `publication_v2/stage7/results/*/frontier.json`.
+
+Reduction in ramp exceedance vs no battery (%), at the throughput (kWh/episode) shown:
+
+| skill_full | 2021 U | 2021 β = 1 | 2022–23 U | 2022–23 β = 1 |
+|---|---|---|---|---|
+| 1.00 | 2.27 (26) | 3.26 (38) | 1.57 (32) | 2.24 (42) |
+| 0.60 | 3.63 (51) | 5.05 (74) | 2.46 (62) | 3.40 (82) |
+| 0.45 | 4.71 (78) | 6.22 (113) | 3.21 (94) | 4.20 (123) |
+| **0.30** | **6.25 (144)** | **7.12 (200)** | **4.10 (169)** | **4.72 (219)** |
+| 0.20 | 7.13 (214) | 7.25 (276) | 4.85 (245) | 4.57 (301) |
+| 0.15 | 7.43 (243) | 7.56 (306) | 4.90 (276) | 4.64 (336) |
+| 0.10 | 7.69 (267) | 7.63 (330) | 4.96 (298) | 4.50 (363) |
+| 0.05 | 7.64 (280) | 7.77 (349) | 4.97 (316) | 4.16 (383) |
+
+U frontier interpolated at β = 1's throughput (linear, no CI), gap = β = 1 minus U:
+
+| Throughput region | 2021 gap (pp) | 2022–23 gap (pp) |
+|---|---|---|
+| low (~40 kWh) | +0.34 | +0.37 |
+| moderate (~75–80 kWh) | +0.50 | +0.47 |
+| mid (~115–125 kWh) | +0.69 | +0.65 |
+| default (200–220 kWh) | +0.17 | +0.13 |
+| high (>275 kWh) | ≈ 0 | negative (β = 1 declines) |
+
+Paired, matched-throughput comparison (β = 1 at 0.30 vs U at 0.20, its nearest-throughput setting;
+week-block 95% CI):
+- 2021: exceedance +0.0 kW [−6.3, +6.4], throughput **−13.8 kWh [−26.3, −1.9]**
+- 2022–23: exceedance +1.5 kW [−2.7, +6.0], throughput **−26.2 kWh [−34.3, −18.4]**
+
+**Reading (descriptive, post hoc):**
+1. The event-weighted forecast **shifts the frontier upward** at low-to-moderate battery use in both
+   periods, by up to ~0.7 percentage points (about 15–20% more reduction at equal throughput). The gap
+   is largest around 110–125 kWh per episode.
+2. At the frozen default, β = 1 reaches the same exceedance as a more aggressive U controller with
+   14–26 kWh less throughput (both CIs exclude zero). So the gain is not just "more battery".
+3. At high aggressiveness the curves meet (2021) or β = 1 is worse (2022–23). Both forecasts hit a
+   ceiling (~7.7% and ~5%), consistent with the forecast-quality bottleneck from Stage 6.
+4. Example operating point (chosen post hoc, so **not** a result): β = 1 at `skill_full` = 0.45
+   matches U's default reduction (6.22% vs 6.25%; 4.20% vs 4.10%) with **22–27% less throughput**
+   (113 vs 144; 123 vs 169 kWh). Confirming this would need fresh data.
+
+**[YOU]: decide how to present this; it is the most thesis-worthy part of Stage 7.**
