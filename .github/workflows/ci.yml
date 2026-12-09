@@ -48,7 +48,8 @@ jobs:
         run: |
           set -e
           for suite in windgrid/tests publication_v2/tests publication_v2/stage31/tests publication_v2/stage32/tests \
-                       publication_v2/stage33/tests publication_v2/stage4/tests publication_v2/stage5/tests; do
+                       publication_v2/stage33/tests publication_v2/stage4/tests publication_v2/stage5/tests \
+                       publication_v2/stage7/tests; do
             echo "::group::$suite"
             python -B -m unittest discover -s "$suite" -v
             echo "::endgroup::"

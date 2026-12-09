@@ -1,0 +1,125 @@
+{
+ "status": "EXPLORATORY, POST HOC",
+ "episodes": 1636,
+ "skill_full_grid": [
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.3,
+  0.45,
+  0.6,
+  1.0
+ ],
+ "curves": {
+  "upstream": [
+   {
+    "setting": "graded_s1.00",
+    "throughput_kwh": 32.05729636818015,
+    "reduction_pct": 1.5660096583834293
+   },
+   {
+    "setting": "graded_s0.60",
+    "throughput_kwh": 62.18616539167019,
+    "reduction_pct": 2.462033766862919
+   },
+   {
+    "setting": "graded_s0.45",
+    "throughput_kwh": 94.06713870041489,
+    "reduction_pct": 3.2091367634873094
+   },
+   {
+    "setting": "graded_s0.30",
+    "throughput_kwh": 169.0459969543696,
+    "reduction_pct": 4.100518663604933
+   },
+   {
+    "setting": "graded_s0.20",
+    "throughput_kwh": 244.99066779970914,
+    "reduction_pct": 4.8462431794662795
+   },
+   {
+    "setting": "graded_s0.15",
+    "throughput_kwh": 275.9134317640704,
+    "reduction_pct": 4.904315475931022
+   },
+   {
+    "setting": "graded_s0.10",
+    "throughput_kwh": 298.26569965337427,
+    "reduction_pct": 4.955718790174191
+   },
+   {
+    "setting": "graded_s0.05",
+    "throughput_kwh": 315.7986225012347,
+    "reduction_pct": 4.970911946519735
+   }
+  ],
+  "event_b1": [
+   {
+    "setting": "graded_s1.00",
+    "throughput_kwh": 42.485248197657526,
+    "reduction_pct": 2.2428850669024327
+   },
+   {
+    "setting": "graded_s0.60",
+    "throughput_kwh": 81.52325101241044,
+    "reduction_pct": 3.403645506522661
+   },
+   {
+    "setting": "graded_s0.45",
+    "throughput_kwh": 122.68206684988506,
+    "reduction_pct": 4.204766386552644
+   },
+   {
+    "setting": "graded_s0.30",
+    "throughput_kwh": 218.7420047667817,
+    "reduction_pct": 4.715463746264946
+   },
+   {
+    "setting": "graded_s0.20",
+    "throughput_kwh": 301.25384498836365,
+    "reduction_pct": 4.56789992273487
+   },
+   {
+    "setting": "graded_s0.15",
+    "throughput_kwh": 335.55417631162715,
+    "reduction_pct": 4.639522908417521
+   },
+   {
+    "setting": "graded_s0.10",
+    "throughput_kwh": 362.52182754706666,
+    "reduction_pct": 4.4993154269221955
+   },
+   {
+    "setting": "graded_s0.05",
+    "throughput_kwh": 382.92054979169393,
+    "reduction_pct": 4.160794347797785
+   }
+  ]
+ },
+ "b1_default": {
+  "throughput_kwh": 218.7420047667817,
+  "reduction_pct": 4.715463746264946
+ },
+ "u_frontier_at_b1_throughput_pct": 4.58849933365911,
+ "matched_u_vs_b1": {
+  "u_setting": "graded_s0.20",
+  "u_throughput_kwh": 244.99066779970914,
+  "b1_throughput_kwh": 218.7420047667817,
+  "exceedance": {
+   "mean": 1.4918121435813672,
+   "ci95": [
+    -2.7401894062738092,
+    5.998893009138318
+   ]
+  },
+  "throughput": {
+   "mean": -26.248663032927514,
+   "ci95": [
+    -34.34265811757508,
+    -18.398291438373537
+   ]
+  }
+ },
+ "seconds": 1787.8211159706116
+}

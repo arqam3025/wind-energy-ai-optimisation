@@ -1,0 +1,52 @@
+=== tune_2021
+episodes 775  seconds 695
+
+upstream
+  graded_s1.00   throughput     26 kWh  reduction  2.27%
+  graded_s0.60   throughput     51 kWh  reduction  3.63%
+  graded_s0.45   throughput     78 kWh  reduction  4.71%
+  graded_s0.30   throughput    144 kWh  reduction  6.25%
+  graded_s0.20   throughput    214 kWh  reduction  7.13%
+  graded_s0.15   throughput    243 kWh  reduction  7.43%
+  graded_s0.10   throughput    267 kWh  reduction  7.69%
+  graded_s0.05   throughput    280 kWh  reduction  7.64%
+
+event_b1
+  graded_s1.00   throughput     38 kWh  reduction  3.26%
+  graded_s0.60   throughput     74 kWh  reduction  5.05%
+  graded_s0.45   throughput    113 kWh  reduction  6.22%
+  graded_s0.30   throughput    200 kWh  reduction  7.12%
+  graded_s0.20   throughput    276 kWh  reduction  7.25%
+  graded_s0.15   throughput    306 kWh  reduction  7.56%
+  graded_s0.10   throughput    330 kWh  reduction  7.63%
+  graded_s0.05   throughput    349 kWh  reduction  7.77%
+
+beta=1 default: 7.12% at 200 kWh; U frontier at that throughput: 6.95%
+matched: b1 default minus U graded_s0.20 (214 kWh): exceedance +0.0 kW [-6.3,+6.4], throughput -13.8 kWh [-26.3,-1.9]
+=== check_2022_2023
+episodes 1636  seconds 1788
+
+upstream
+  graded_s1.00   throughput     32 kWh  reduction  1.57%
+  graded_s0.60   throughput     62 kWh  reduction  2.46%
+  graded_s0.45   throughput     94 kWh  reduction  3.21%
+  graded_s0.30   throughput    169 kWh  reduction  4.10%
+  graded_s0.20   throughput    245 kWh  reduction  4.85%
+  graded_s0.15   throughput    276 kWh  reduction  4.90%
+  graded_s0.10   throughput    298 kWh  reduction  4.96%
+  graded_s0.05   throughput    316 kWh  reduction  4.97%
+
+event_b1
+  graded_s1.00   throughput     42 kWh  reduction  2.24%
+  graded_s0.60   throughput     82 kWh  reduction  3.40%
+  graded_s0.45   throughput    123 kWh  reduction  4.20%
+  graded_s0.30   throughput    219 kWh  reduction  4.72%
+  graded_s0.20   throughput    301 kWh  reduction  4.57%
+  graded_s0.15   throughput    336 kWh  reduction  4.64%
+  graded_s0.10   throughput    363 kWh  reduction  4.50%
+  graded_s0.05   throughput    383 kWh  reduction  4.16%
+
+beta=1 default: 4.72% at 219 kWh; U frontier at that throughput: 4.59%
+matched: b1 default minus U graded_s0.20 (245 kWh): exceedance +1.5 kW [-2.7,+6.0], throughput -26.2 kWh [-34.3,-18.4]
+
+[exited with code 0]

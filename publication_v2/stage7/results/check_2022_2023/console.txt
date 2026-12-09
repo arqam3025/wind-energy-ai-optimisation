@@ -1,0 +1,40 @@
+{'site': 'hill_of_towie', 'stage': 'check', 'status': 'EXPLORATORY', 'target_turbine': 'T10', 'fit_years': (2016, 2017, 2018, 2019, 2020, 2021), 'eval_years': (2022, 2023), 'betas': [1.0], 'ramp_reference_kw': 200.0, 'forecasts': ['persistence', 'upstream', 'upstream_delta', 'event_b1', 'perfect'], 'training_event_rate_per_horizon': [0.1626, 0.1626, 0.1625, 0.1625, 0.1625, 0.1625], 'versions': {'lightgbm': '4.7.0', 'numpy': '2.5.4', 'pandas': '3.0.6'}, 'seconds': 31.6}
+
+## Forecast skill on the evaluation period (secondary)
+
+| Forecast | Decisions | MAE 10…60 min (kW) | Skill vs persistence | Ramp correlation |
+|---|---|---|---|---|
+| persistence | 84817 | 86 119 138 151 162 171 | +0.000 | +0.00 |
+| upstream | 84817 | 86 119 141 157 169 179 | +0.133 | +0.26 |
+| upstream_delta | 84817 | 84 118 137 151 165 175 | +0.140 | +0.25 |
+| event_b1 | 84817 | 90 125 145 162 174 188 | +0.115 | +0.26 |
+| perfect | 84817 | 0 0 0 0 0 0 | +1.000 | +1.00 |
+
+episodes 1636  seconds 928
+persistence     stochastic_skill   +0.00% [+0.00,+0.00]  thr      0
+persistence     graded_mpc         +0.00% [+0.00,+0.00]  thr      0
+persistence     lowpass_fast       +0.00% [+0.00,+0.00]  thr      0
+upstream        stochastic_skill   -3.44% [-4.47,-2.40]  thr    271
+upstream        graded_mpc         -4.10% [-4.70,-3.50]  thr    169
+upstream        lowpass_fast       -5.20% [-5.95,-4.42]  thr    166
+upstream_delta  stochastic_skill   -3.08% [-4.10,-2.10]  thr    260
+upstream_delta  graded_mpc         -3.78% [-4.33,-3.25]  thr    151
+upstream_delta  lowpass_fast       -5.21% [-5.97,-4.47]  thr    139
+event_b1        stochastic_skill   -2.73% [-4.02,-1.42]  thr    327
+event_b1        graded_mpc         -4.72% [-5.46,-3.95]  thr    219
+event_b1        lowpass_fast       -5.11% [-6.10,-4.10]  thr    220
+perfect         stochastic_skill  -99.62% [-99.79,-99.43]  thr    198
+perfect         graded_mpc        -99.62% [-99.79,-99.43]  thr    198
+perfect         lowpass_fast      -74.03% [-76.06,-71.96]  thr    424
+
+paired upstream_delta - upstream
+  stochastic_skill  exceedance    +4.2 kW [-3.0,+11.2]  throughput  -10.9 kWh [-17.0,-4.7]
+  graded_mpc        exceedance    +3.6 kW [-0.0,+7.3]  throughput  -18.4 kWh [-23.6,-13.5]
+  lowpass_fast      exceedance    -0.1 kW [-2.8,+2.7]  throughput  -27.4 kWh [-29.8,-25.0]
+
+paired event_b1 - upstream
+  stochastic_skill  exceedance    +8.1 kW [+0.6,+15.6]  throughput  +56.3 kWh [+45.8,+67.1]
+  graded_mpc        exceedance    -7.0 kW [-11.5,-2.5]  throughput  +49.7 kWh [+40.5,+59.2]
+  lowpass_fast      exceedance    +1.0 kW [-2.0,+4.1]  throughput  +53.2 kWh [+47.8,+58.8]
+
+[exited with code 0]

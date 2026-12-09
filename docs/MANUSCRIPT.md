@@ -37,8 +37,11 @@ not the optimiser, carries the efficiency gain. A fourth pre-registered test at 
 matches the binary switch with 36% less throughput. A direction-aware upstream-sensing forecaster,
 which uses all turbines of the farm, lets the same controller remove 26% more ramp exceedance
 (4.3% → 5.4%) with no material extra battery use, even though its forecast skill improves only
-slightly (0.180 → 0.184). All code, protocols, development history and checksummed results are
-released.
+slightly (0.180 → 0.184). An exploratory follow-up on development data only trains the same
+forecaster with extra weight on the ramps the controller is penalised for. It lowers forecast
+skill, yet it shifts the graded controller's reduction-versus-throughput frontier upward in two
+separate periods. The binary switch cannot use this forecast. All code, protocols, development
+history and checksummed results are released.
 
 ## 1. Introduction (outline with key claims)
 
@@ -64,7 +67,10 @@ released.
      sealed two-site real-data evaluation (Kelmarsh and Penmanshiel) against an industry-style
      low-pass filter baseline;
    - C6: a direction-aware upstream-sensing forecaster built from farm-wide SCADA, and a sealed
-     third-site evaluation (Hill of Towie) showing that it improves closed-loop ramp control.
+     third-site evaluation (Hill of Towie) showing that it improves closed-loop ramp control;
+   - C7 (exploratory): control-aware training, in which forecast errors on ramp-exceedance events
+     receive extra weight, and evidence that it helps the graded controller even though it worsens
+     error-based skill.
 
 ## 2. Methods
 
@@ -449,6 +455,44 @@ while G is not (−0.38%). With persistence, every skill-aware controller stays 
 unswitched stochastic MPC adds +0.66% exceedance. No safety violation occurred in 32,880 episode
 runs. With a perfect forecast, the MPCs remove more than 99.5%.
 
+### 3.11 Exploratory: control-aware training of the forecaster (Hill of Towie, development data)
+
+Every forecaster in Sections 3.8–3.10 is trained to minimise squared error over all decisions, but
+the battery is scored only on ramp exceedance.
+- **Design.** We therefore re-trained the upstream forecaster U with a per-row weight
+  1 + β·e_h(t), where e_h(t) = 1 if the 10-minute step ending at horizon h exceeds the 200 kW ramp
+  reference. Features, hyperparameters and seeds were unchanged, so β = 0 is exactly U.
+- **Data.** Every sealed year had already been opened, so this study uses development data only:
+  β was tuned on 2021 (fit 2016–2020) and checked on 2022–2023 (fit 2016–2021).
+- **Recorded in advance.** The design, the grid β ∈ {0, 1, 3, 10} and a selection rule were
+  committed before any run (code: `publication_v2/stage7/`; record: `docs/STAGE7_DESIGN.md`).
+  The rule required a gain in G's exceedance with at most 19.6 kWh extra throughput per episode.
+
+**Primary criterion: null.** At β = 1, G's exceedance fell in both periods: −9.9 kW
+[−17.3, −2.8] in 2021 and −7.0 kW [−11.5, −2.5] in 2022–2023. This raised the reduction from
+6.25% to 7.12% and from 4.10% to 4.72%. However, throughput rose by 56 and 50 kWh per episode,
+beyond the margin. Larger β was worse. Forecast skill *fell* (0.166 → 0.156; 0.133 → 0.115). The
+binary switch P was made worse in both periods (+15.0 and +8.1 kW). The low-pass filter gained in
+2021 only.
+
+**Frontier (post hoc).** To test whether the gain was just "more battery", G was swept over its
+saturation parameter with both forecasts on the same episodes (Figure 8).
+- At equal throughput, the event-weighted curve lies above U's at low-to-moderate battery use in
+  both periods, by up to about 0.7 percentage points.
+- At the default setting it matches the exceedance of a more aggressive U controller with 14 kWh
+  [1.9, 26.3] and 26 kWh [18.4, 34.3] less throughput.
+- At high aggressiveness the advantage disappears.
+
+We treat these results as hypothesis-generating. The analysis was added after the check results
+were seen, and it uses no sealed data.
+
+![Figure 8](figures_stage7_control_aware/fig8_control_aware_frontier.png)
+
+**Figure 8.** Hill of Towie development data: the graded controller's exceedance reduction against
+battery throughput, swept over the graded-weight saturation, with the Stage 6 upstream forecast
+(black) and the event-weighted forecast β = 1 (blue). (a) 2021, the tuning year. (b) 2022–2023, the
+check years. The open circles mark the frozen default setting. Exploratory and post hoc.
+
 ## 4. Discussion
 
 **When does forecast-driven storage control pay?** The confirmatory results support a simple
@@ -511,6 +555,10 @@ the literature before submission [CITE: closest related work].
   forecasts. There, the benefit is small (−3.2% to −5.4%) because the forecasts have little ramp
   skill. Other regions, farm-level control, and forecasts using NWP, lidar or neighbouring farms
   remain to be tested.
+- The control-aware training study (Section 3.11) is exploratory. It failed its pre-recorded
+  throughput criterion, its frontier analysis is post hoc, it used development data from one site,
+  and it has no sealed confirmation [CITE: decision-focused / cost-sensitive forecasting for
+  control].
 - The upstream forecaster needs most turbines to report. It was available in 79% of eligible
   sealed episodes, and a fallback for missing inputs was not tested. Its closed-loop benefit was
   absent in one of three pre-freeze periods (2022–2023). Lead times inside a 3 km farm are only
@@ -553,3 +601,6 @@ The Kelmarsh run had the loader deviation described in Section 3.8. The Penmansh
 the SHA-256 of every output, is in `publication_v2/stage5/results/penmanshiel_sealed/run_record/`.
 The Hill of Towie run (tag `stage6-protocol-frozen`, commit `9f4ac5b`) ran once with no deviations;
 its run record is in `publication_v2/stage6/results/hot_sealed_2025/run_record/`.
+The exploratory Stage 7 study used development data only. Its design, selection rule and every
+decision were committed before the corresponding run, and its aggregate results are in
+`publication_v2/stage7/results/`.
